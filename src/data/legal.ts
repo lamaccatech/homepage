@@ -48,7 +48,7 @@ const terms: Policy = {
     },
     {
       label: 'Anda dapat keluar kapan saja',
-      body: 'Anda dapat mengajukan penghapusan akun dari dalam aplikasi, yang ditinjau oleh pengurus. Keanggotaan berakhir bersama akunnya.',
+      body: 'Anda dapat mengajukan penghapusan akun dari dalam aplikasi, yang ditinjau oleh pengurus; akun yang pendaftarannya belum diverifikasi langsung dihapus. Keanggotaan berakhir bersama akunnya.',
     },
   ],
 
@@ -160,7 +160,7 @@ const terms: Policy = {
       id: 'hapus-akun',
       heading: 'Mengakhiri keanggotaan dan menghapus akun',
       body: [
-        'Anda dapat mengajukan penghapusan akun kapan saja dari dalam Aplikasi, melalui menu Akun. Permintaan ditinjau oleh pengurus, dan menghapus Aplikasi dari perangkat tidak menghapus akun. Tata cara lengkapnya ada di halaman <a href="/account-deletion/simpan">Penghapusan Akun simPAN</a>.',
+        'Anda dapat mengajukan penghapusan akun kapan saja dari dalam Aplikasi, melalui menu Akun. Permintaan ditinjau oleh pengurus, kecuali pendaftaran Anda belum diverifikasi: akun tersebut langsung dihapus. Menghapus Aplikasi dari perangkat tidak menghapus akun. Tata cara lengkapnya ada di halaman <a href="/account-deletion/simpan">Penghapusan Akun simPAN</a>.',
       ],
     },
     {
@@ -214,7 +214,7 @@ const accountDeletion: Policy = {
     },
     {
       label: 'Ditinjau oleh pengurus',
-      body: 'Permintaan Anda disetujui atau ditolak oleh pengurus partai. Akun Anda tetap aktif sampai permintaan disetujui.',
+      body: 'Permintaan Anda disetujui atau ditolak oleh pengurus partai, dan akun Anda tetap aktif sampai permintaan disetujui. Jika pendaftaran Anda belum diverifikasi, akun langsung dihapus tanpa menunggu pengurus.',
     },
     {
       label: 'Keanggotaan ikut berakhir',
@@ -243,8 +243,9 @@ const accountDeletion: Policy = {
         'Buka tab <strong>Akun</strong>, lalu pilih <strong>Hapus Akun</strong> pada kelompok Keamanan.',
         'Baca penjelasan dampak penghapusan, tulis alasan Anda, lalu kirim permintaan.',
         'Permintaan Anda diteruskan ke pengurus untuk ditinjau. Anda dapat melihat statusnya — menunggu persetujuan, disetujui, atau ditolak — di halaman yang sama.',
+        'Jika pendaftaran keanggotaan Anda belum diverifikasi (menunggu verifikasi atau ditolak), tombolnya bertuliskan <strong>Hapus akun sekarang</strong>: setelah Anda mengonfirmasi, akun dan data Anda langsung dihapus tanpa peninjauan pengurus, dan Anda dikeluarkan dari Aplikasi.',
       ],
-      note: 'Mengirim permintaan atau keluar dari Aplikasi belum berarti akun dan data Anda langsung terhapus. Akun terhapus setelah pengurus menyetujui permintaan dan prosesnya selesai.',
+      note: 'Bagi anggota yang sudah diverifikasi, mengirim permintaan atau keluar dari Aplikasi belum berarti akun dan data Anda langsung terhapus. Akun terhapus setelah pengurus menyetujui permintaan dan prosesnya selesai.',
     },
     {
       id: 'tanpa-aplikasi',
@@ -258,6 +259,7 @@ const accountDeletion: Policy = {
       id: 'peninjauan',
       heading: 'Bagaimana permintaan ditinjau',
       list: [
+        'Peninjauan berlaku bagi anggota yang sudah diverifikasi. Akun yang pendaftarannya belum diverifikasi dihapus saat itu juga.',
         'Pengurus memeriksa bahwa permintaan benar berasal dari pemilik akun.',
         'Kami menanggapi paling lambat <strong>3×24 jam</strong> sejak permintaan diterima, sesuai Pasal 21 UU PDP.',
         'Jika permintaan disetujui, penghapusan dijalankan dan Anda dikeluarkan dari Aplikasi.',
@@ -267,7 +269,7 @@ const accountDeletion: Policy = {
     {
       id: 'dihapus',
       heading: 'Data yang dihapus',
-      body: ['Setelah permintaan disetujui, kami menghapus atau menganonimkan data berikut:'],
+      body: ['Setelah permintaan disetujui (atau saat itu juga, bila pendaftaran Anda belum diverifikasi), kami menghapus atau menganonimkan data berikut:'],
       list: [
         'akses masuk Anda: akun dinonaktifkan dan kata sandi serta sesi dicabut;',
         'foto diri dan foto KTP;',
