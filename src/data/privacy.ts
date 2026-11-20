@@ -10,6 +10,7 @@
  * identifiers, data residency, applicable law, regulator) are passed in.
  */
 import { processor } from './developer';
+import { eKahmiPrivacy } from './e-kahmi';
 import { pantauRelawanPrivacy } from './pantau-relawan';
 import { wakafyukPrivacy } from './wakafyuk';
 
@@ -1269,7 +1270,7 @@ const simpan: Policy = {
   ],
 };
 
-export const policies: Policy[] = [indonesia, malaysia, sds, simpan, pantauRelawanPrivacy, wakafyukPrivacy];
+export const policies: Policy[] = [indonesia, malaysia, sds, simpan, pantauRelawanPrivacy, wakafyukPrivacy, eKahmiPrivacy];
 
 export function getPolicy(slug: string): Policy | undefined {
   return policies.find((p) => p.slug === slug);

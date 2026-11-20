@@ -8,6 +8,7 @@
  * in their own files.
  */
 import { processor } from './developer';
+import { eKahmiTerms } from './e-kahmi';
 import { pantauRelawanTerms } from './pantau-relawan';
 import { getPolicy } from './privacy';
 import type { Policy } from './privacy';
@@ -391,4 +392,4 @@ const sds: Policy = {
   ],
 };
 
-export const clientTerms: Policy[] = [sds, advLiveIndonesia, advLiveMalaysia, pantauRelawanTerms, wakafyukTerms];
+export const clientTerms: Policy[] = [sds, advLiveIndonesia, advLiveMalaysia, pantauRelawanTerms, wakafyukTerms, eKahmiTerms];
