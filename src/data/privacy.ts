@@ -635,15 +635,23 @@ indonesia.related = malaysia.slug;
 malaysia.related = indonesia.slug;
 
 /**
- * SDS — reproduced from the policy already published inside the app at
- * app.sds.co.id (`apps/sekaiichi/admin/layers/landing/pages/privacy-policy`
- * in the lamaccatech monorepo). This copy exists so the store listings keep a
- * reachable policy URL if that domain is unavailable, so it stays in Indonesian
- * and keeps the original effective date: a fallback that differs in language or
- * substance from the policy it stands in for is not a fallback.
+ * SDS — written from the app itself (`~/code/sekaiichi`, `apps/mobile`), like the SDS terms. It began as a copy of
+ * the policy published with the old app at app.sds.co.id (effective 1 January 2025) and keeps that document's nine
+ * numbered headings, but since 9 December 2026 this page leads: the old text no longer described what the app asks
+ * for and sends (visits, push notifications, the fields of the registration form, the services that receive data),
+ * and this page is the privacy-policy URL of the store listings.
  *
- * Only the presentation is ours. Do not add or reword claims here without
- * making the same change at the source.
+ * This is the only copy from here on: the rewritten admin has no `/privacy-policy` page (removed 2026-12-09), so
+ * app.sds.co.id serves the 2025 text only until the old admin is switched off.
+ *
+ * Where each claim comes from, to check again when the app changes:
+ *   - permissions: the merged AndroidManifest (fine and coarse location, camera, notifications, storage up to
+ *     Android 12 only; no background location, no microphone, no advertising id) and `apps/mobile/app.json`
+ *   - location, read in the foreground only: `src/features/position.ts`, used by the check-in and the visits
+ *   - the fields of the personal data form: `src/features/personal-data.ts`, `src/features/register.ts`
+ *   - push: `src/features/push.ts` and `supabase/functions/send-push` (Expo's push service)
+ *   - the address of a check-in: `supabase/functions/translate-coordinate` (Radar; coordinates only)
+ *   - WhatsApp to a new account: `supabase/functions/send-registration-success-notification` (Twilio)
  */
 const sds: Policy = {
   slug: 'sds',
@@ -660,28 +668,28 @@ const sds: Policy = {
     phone: '+62 821 2316 2600 (WhatsApp)',
   },
   effective: '1 Januari 2025',
-  updated: '1 Januari 2025',
+  updated: '9 Desember 2026',
   summary:
     'Bagaimana PT Sekaiichi Dwiputra Service mengumpulkan, menggunakan, mengungkapkan, dan melindungi data pribadi Anda di aplikasi SDS.',
-  // Headings keep the published document's own 1–9 numbering.
+  // Headings keep the 1–9 numbering of the document this policy began as.
   autoNumber: false,
 
   highlights: [
     {
       label: 'Aplikasi internal, bukan aplikasi publik',
-      body: 'SDS dibangun sebagai aplikasi layanan internal yang ditujukan khusus untuk karyawan aktif dan calon karyawan di lingkungan PT Sekaiichi Dwiputra Service.',
+      body: 'SDS dibangun sebagai aplikasi layanan internal bagi karyawan, calon karyawan, dan klien PT Sekaiichi Dwiputra Service.',
     },
     {
       label: 'Tidak dijual, tidak disewakan',
       body: 'Kami tidak akan pernah menjual, menyewakan, atau membagikan informasi pribadi Anda kepada pihak ketiga untuk tujuan pemasaran atau komersial lainnya.',
     },
     {
-      label: 'Akses terbatas',
-      body: 'Data dan dokumen Anda hanya dapat diakses oleh Anda sebagai pemilik data dan oleh personel administrasi/HRD yang berwenang.',
+      label: 'Lokasi hanya saat aplikasi digunakan',
+      body: 'Lokasi dibaca untuk absensi dan kunjungan kerja selama Aplikasi terbuka. Aplikasi tidak meminta izin lokasi latar belakang dan tidak melacak posisi Anda ketika ditutup.',
     },
     {
       label: 'Izin sesuai kebutuhan fitur',
-      body: 'Izin lokasi, kamera, dan penyimpanan diminta hanya untuk fitur absensi, verifikasi foto, dan pengunggahan dokumen kepegawaian.',
+      body: 'Izin lokasi, kamera, penyimpanan, dan notifikasi diminta hanya untuk absensi dan kunjungan, foto bukti dan dokumen kepegawaian, serta pemberitahuan pekerjaan.',
     },
   ],
 
@@ -690,7 +698,7 @@ const sds: Policy = {
       id: 'tentang',
       heading: 'Tentang kebijakan ini',
       body: [
-        'PT Sekaiichi Dwiputra Service (“kami”, “milik kami”, atau “kita”) membangun aplikasi SDS sebagai aplikasi layanan internal yang ditujukan khusus untuk karyawan aktif dan calon karyawan (“Anda” atau “Pengguna”) di lingkungan PT Sekaiichi Dwiputra Service.',
+        'PT Sekaiichi Dwiputra Service (“kami”, “milik kami”, atau “kita”) membangun aplikasi SDS sebagai aplikasi layanan internal yang ditujukan khusus untuk karyawan aktif dan calon karyawan, serta klien perusahaan yang diberi akses (“Anda” atau “Pengguna”), di lingkungan PT Sekaiichi Dwiputra Service.',
         'Kebijakan Privasi ini menjelaskan bagaimana kami mengumpulkan, menggunakan, mengungkapkan, dan melindungi informasi Anda saat Anda menggunakan aplikasi seluler kami, SDS. Harap baca kebijakan privasi ini dengan saksama. Jika Anda tidak setuju dengan ketentuan kebijakan privasi ini, mohon untuk tidak mengakses aplikasi ini.',
         'Kami berkomitmen untuk melindungi privasi data Anda sebagai prioritas utama.',
       ],
@@ -706,7 +714,7 @@ const sds: Policy = {
           ],
         },
       ],
-      note: 'Halaman ini memuat kebijakan yang sama dengan yang diterbitkan di dalam aplikasi pada app.sds.co.id. Kebijakan tersebut diterbitkan di dua tempat agar tetap dapat diakses apabila salah satu alamat sedang tidak tersedia.',
+      note: 'Halaman ini memuat versi terbaru Kebijakan Privasi SDS. Kebijakan ini diperbarui pada 9 Desember 2026 mengikuti pembaruan Aplikasi: penjelasan tentang lokasi, notifikasi, data yang dikumpulkan, dan penyedia layanan yang membantu kami kini lebih lengkap.',
     },
 
     {
@@ -720,7 +728,13 @@ const sds: Policy = {
           title: 'A. Data Pribadi yang Anda Berikan Secara Langsung',
           body: 'Kami mengumpulkan informasi identitas pribadi yang Anda berikan secara sukarela saat Anda melengkapi profil, mendaftar, atau menggunakan fitur-fitur tertentu dalam Aplikasi. Informasi ini krusial untuk keperluan administrasi kepegawaian dan kepatuhan hukum. Informasi tersebut meliputi:',
           items: [
-            'Data identitas diri (Nama Lengkap, dll.)',
+            'Data identitas diri: nama lengkap dan nama panggilan, NIK, nomor Kartu Keluarga, tempat dan tanggal lahir, jenis kelamin, golongan darah, agama, status perkawinan, dan nama ibu kandung',
+            'Data kontak dan alamat: nomor telepon, alamat email, alamat sesuai KTP, dan alamat domisili',
+            'Foto diri untuk profil Anda',
+            'Data pendidikan: pendidikan terakhir, nama sekolah atau universitas, jurusan, dan tahun lulus',
+            'Nomor NPWP, nomor BPJS Kesehatan, nomor BPJS Ketenagakerjaan, dan status tanggungan',
+            'Data rekening bank untuk penggajian: nama bank, nomor rekening, dan nama pemilik rekening',
+            'Ukuran seragam: baju, celana, dan sepatu',
             'Pindaian atau foto Kartu Tanda Penduduk (KTP)',
             'Pindaian atau foto Kartu Keluarga (KK)',
             'Curriculum Vitae (CV)',
@@ -728,18 +742,33 @@ const sds: Policy = {
             'Pindaian atau foto Ijazah terakhir',
             'Pindaian atau foto Surat Keterangan Catatan Kepolisian (SKCK)',
             'Pindaian atau foto Surat Pengalaman Kerja (Paklaring)',
+            'Lamaran yang Anda kirim untuk lowongan perusahaan',
+            'Pengajuan cuti, keterangan tidak masuk (izin atau sakit) beserta lampirannya, dan pengajuan lembur',
+            'Foto dan catatan yang Anda unggah saat mengerjakan tugas, menangani tiket, atau mencatat stok barang',
             'Informasi lain yang relevan dengan proses kepegawaian.',
           ],
         },
         {
           title: 'B. Data yang Dikumpulkan Secara Otomatis Saat Menggunakan Aplikasi',
           items: [
-            '<strong>Informasi Lokasi:</strong> Untuk menggunakan fitur absensi, kami akan meminta izin untuk mengakses informasi berbasis lokasi dari perangkat seluler Anda saat Anda menggunakan Aplikasi, untuk mencatat lokasi kehadiran Anda.',
-            '<strong>Akses Kamera:</strong> Kami akan meminta izin untuk mengakses kamera perangkat Anda untuk memungkinkan Anda mengambil foto selfie saat melakukan absensi dan mengambil foto untuk laporan progres kerja.',
-            '<strong>Akses Galeri/Penyimpanan (Storage):</strong> Kami akan meminta izin untuk mengakses foto dari galeri/penyimpanan perangkat Anda untuk memungkinkan Anda mengunggah dokumen pendukung dan foto progres kerja yang sudah ada di perangkat Anda.',
+            '<strong>Informasi Lokasi:</strong> Untuk menggunakan fitur absensi dan kunjungan kerja, kami akan meminta izin untuk mengakses lokasi akurat (GPS) perangkat seluler Anda saat Anda menggunakan Aplikasi. Titik lokasi dicatat bersama absensi masuk dan pulang serta check-in dan check-out kunjungan, untuk memastikan Anda berada di lokasi kerja, dan diterjemahkan menjadi alamat. Selama sebuah kunjungan masih berlangsung, Aplikasi juga membaca lokasi ketika sedang terbuka untuk mengetahui apakah Anda sudah meninggalkan tempat kunjungan. Lokasi tidak dibaca ketika Aplikasi ditutup atau berjalan di latar belakang.',
+            '<strong>Akses Kamera:</strong> Kami akan meminta izin untuk mengakses kamera perangkat Anda untuk memungkinkan Anda mengambil foto selfie saat melakukan absensi dan kunjungan, mengambil foto diri, foto dokumen, dan foto untuk laporan progres kerja, serta memindai kode QR pada fitur stok barang.',
+            '<strong>Akses Galeri/Penyimpanan (Storage):</strong> Kami akan meminta izin untuk mengakses foto dari galeri/penyimpanan perangkat Anda untuk memungkinkan Anda mengunggah dokumen pendukung dan foto progres kerja yang sudah ada di perangkat Anda. Aplikasi hanya membaca berkas yang Anda pilih sendiri.',
+            '<strong>Token Notifikasi:</strong> Jika Anda mengizinkan notifikasi, kami menyimpan token notifikasi perangkat Anda, yaitu pengenal yang dipakai untuk mengirim pemberitahuan ke perangkat tersebut, beserta jenis perangkatnya (Android atau iOS). Token dilepas dari akun Anda saat Anda keluar (logout) dari Aplikasi.',
+          ],
+        },
+        {
+          title: 'C. Data yang Dicatat oleh Perusahaan',
+          body: 'Sebagian data pada akun Anda dicatat oleh perusahaan dan dapat Anda lihat melalui Aplikasi:',
+          items: [
+            'Kontrak kerja dan slip gaji',
+            'Shift, lokasi kerja, dan penugasan Anda',
+            'Hasil pemeriksaan atas absensi dan pengajuan Anda',
+            'Pengumuman perusahaan',
           ],
         },
       ],
+      note: 'Aplikasi tidak menampilkan iklan dan tidak menggunakan pengenal iklan perangkat Anda.',
     },
 
     {
@@ -750,11 +779,14 @@ const sds: Policy = {
       ],
       list: [
         '<strong>Verifikasi Identitas:</strong> Memastikan identitas karyawan dan calon karyawan untuk keperluan administrasi Sumber Daya Manusia (SDM).',
-        '<strong>Manajemen Absensi:</strong> Mengelola dan mencatat kehadiran karyawan secara akurat menggunakan data lokasi dan verifikasi foto selfie.',
+        '<strong>Manajemen Absensi:</strong> Mengelola dan mencatat kehadiran karyawan secara akurat menggunakan data lokasi dan verifikasi foto selfie, termasuk memastikan absensi dilakukan di dalam area lokasi kerja.',
+        '<strong>Kunjungan Kerja:</strong> Mencatat tempat yang didatangi karyawan yang bertugas berpindah lokasi, beserta waktu datang dan pulangnya.',
         '<strong>Pelaporan Progres Kerja:</strong> Memfasilitasi karyawan (khususnya CSO atau SPV) untuk mengunggah bukti hasil pekerjaan mereka.',
-        '<strong>Administrasi Kepegawaian:</strong> Mengelola data karyawan, memproses pengajuan cuti, izin, atau laporan ketidakhadiran lainnya.',
+        '<strong>Administrasi Kepegawaian:</strong> Mengelola data karyawan, kontrak kerja, dan slip gaji, serta memproses pengajuan cuti, izin, lembur, atau laporan ketidakhadiran lainnya.',
+        '<strong>Rekrutmen:</strong> Memproses lamaran calon karyawan atas lowongan perusahaan.',
+        '<strong>Layanan untuk Klien:</strong> Menangani tiket permintaan atau keluhan dari klien dan melaporkan pekerjaan di gedung klien.',
         '<strong>Penyimpanan Dokumen:</strong> Menyimpan dokumen kepegawaian Anda secara aman di server kami, yang dapat Anda akses kembali melalui profil Anda di aplikasi.',
-        '<strong>Komunikasi Internal:</strong> Menghubungi Anda mengenai urusan pekerjaan, pembaruan aplikasi, atau pengumuman perusahaan.',
+        '<strong>Komunikasi Internal:</strong> Menghubungi Anda mengenai urusan pekerjaan, pembaruan aplikasi, atau pengumuman perusahaan, termasuk melalui notifikasi di perangkat Anda.',
       ],
     },
 
@@ -765,8 +797,23 @@ const sds: Policy = {
         'Informasi Anda dijaga kerahasiaannya dan hanya akan dibagikan dalam lingkup berikut:',
       ],
       list: [
-        '<strong>Pihak Internal Perusahaan:</strong> Informasi pribadi dan dokumen Anda hanya dapat diakses oleh Anda sebagai pemilik data dan personel administrasi/HRD PT Sekaiichi Dwiputra Service yang berwenang untuk tujuan manajemen kepegawaian.',
+        '<strong>Pihak Internal Perusahaan:</strong> Informasi pribadi dan dokumen Anda hanya dapat diakses oleh Anda sebagai pemilik data dan personel administrasi/HRD PT Sekaiichi Dwiputra Service yang berwenang untuk tujuan manajemen kepegawaian. Atasan yang berwenang dapat melihat absensi, pengajuan, dan laporan pekerjaan Anda untuk memeriksanya.',
+        '<strong>Klien Perusahaan:</strong> Klien yang diberi akses dapat melihat catatan kehadiran, laporan pekerjaan, dan tiket yang berkaitan dengan gedungnya sendiri.',
         '<strong>Kewajiban Hukum:</strong> Jika diwajibkan oleh hukum, panggilan pengadilan, atau proses hukum lainnya, kami dapat membagikan informasi Anda sebagai tanggapan terhadap permintaan dari otoritas publik.',
+      ],
+      groups: [
+        {
+          title: 'Penyedia layanan yang membantu kami',
+          body: 'Untuk menjalankan Aplikasi, kami dibantu penyedia layanan berikut. Mereka memproses data atas nama kami dan hanya sebatas yang diperlukan untuk layanannya:',
+          items: [
+            '<strong>PT Lamacca Kreatif Solusi:</strong> pengembang Aplikasi, yang mengakses data sebatas yang diperlukan untuk mengoperasikan, mendukung, dan memperbaiki sistem.',
+            '<strong>Supabase:</strong> penyedia basis data, autentikasi akun, dan penyimpanan berkas tempat data serta dokumen Anda disimpan.',
+            '<strong>Expo, Google (Firebase Cloud Messaging), dan Apple (Apple Push Notification service):</strong> menyampaikan notifikasi ke perangkat Anda. Mereka menerima token notifikasi dan isi pemberitahuan.',
+            '<strong>Radar:</strong> menerjemahkan titik koordinat absensi menjadi alamat. Radar hanya menerima titik koordinat, tanpa nama atau identitas Anda.',
+            '<strong>Twilio:</strong> mengirim pesan WhatsApp berisi informasi akun ke nomor telepon Anda saat akun Anda dibuat.',
+            '<strong>Google Maps (Android) dan Apple Maps (iOS):</strong> menampilkan peta lokasi kerja pada layar absensi.',
+          ],
+        },
       ],
       note: 'Kami <strong>tidak akan pernah</strong> menjual, menyewakan, atau membagikan informasi pribadi Anda kepada pihak ketiga untuk tujuan pemasaran atau komersial lainnya.',
     },
@@ -775,7 +822,7 @@ const sds: Policy = {
       id: 'keamanan',
       heading: '4. Keamanan Data',
       body: [
-        'Kami menggunakan langkah-langkah keamanan administratif, teknis, dan fisik yang wajar untuk membantu melindungi informasi pribadi Anda. Semua data yang Anda unggah disimpan di server yang aman.',
+        'Kami menggunakan langkah-langkah keamanan administratif, teknis, dan fisik yang wajar untuk membantu melindungi informasi pribadi Anda. Semua data yang Anda unggah disimpan di server yang aman. Data dikirim antara Aplikasi dan server melalui koneksi terenkripsi (HTTPS), dan akses ke data dibatasi sesuai peran setiap pengguna.',
         'Meskipun kami telah mengambil langkah-langkah yang wajar untuk mengamankan informasi pribadi yang Anda berikan kepada kami, perlu diketahui bahwa terlepas dari upaya kami, tidak ada langkah-langkah keamanan yang sempurna atau tidak dapat ditembus, dan tidak ada metode transmisi data yang dapat dijamin terhadap penyadapan atau penyalahgunaan lainnya.',
       ],
     },
@@ -794,9 +841,11 @@ const sds: Policy = {
       body: ['Anda memiliki hak-hak berikut terkait data pribadi Anda:'],
       list: [
         '<strong>Hak Akses:</strong> Anda berhak untuk melihat data pribadi dan dokumen yang telah Anda unggah melalui profil Anda di dalam aplikasi.',
-        '<strong>Hak Koreksi:</strong> Anda dapat meminta untuk memperbarui atau mengoreksi data Anda yang tidak akurat dengan menghubungi admin HRD.',
+        '<strong>Hak Koreksi:</strong> Anda dapat memperbarui data diri Anda melalui menu Data Diri di dalam aplikasi, atau meminta untuk memperbarui atau mengoreksi data Anda yang tidak akurat dengan menghubungi admin HRD.',
+        '<strong>Hak Mencabut Izin:</strong> Anda dapat mencabut izin lokasi, kamera, atau notifikasi kapan saja melalui pengaturan perangkat Anda. Fitur yang membutuhkan izin tersebut, seperti absensi, tidak dapat digunakan tanpa izinnya.',
+        '<strong>Hak Penutupan Akun dan Penghapusan Data:</strong> Anda dapat meminta akun Anda ditutup dan data Anda dihapus. Karyawan menghubungi admin HRD; pelamar dan klien dapat menghubungi kami melalui kontak pada bagian 9 dengan menyebutkan nama lengkap dan alamat email akunnya. Data yang wajib kami simpan menurut peraturan perundang-undangan, sebagaimana dijelaskan pada bagian 5, tetap disimpan selama jangka waktu yang diwajibkan.',
       ],
-      note: 'Untuk permintaan penutupan akun dan penghapusan data, hubungi admin HRD Anda. Akun SDS dibuat oleh perusahaan, bukan didaftarkan sendiri, sehingga penutupan akun dilakukan melalui HRD. Menghapus aplikasi dari perangkat tidak menutup akun Anda atau menghapus data yang sudah tercatat.',
+      note: 'Akun SDS dibuat oleh perusahaan atau didaftarkan sendiri melalui Aplikasi. Menghapus aplikasi dari perangkat tidak menutup akun Anda atau menghapus data yang sudah tercatat.',
     },
 
     {
@@ -807,26 +856,34 @@ const sds: Policy = {
       ],
       groups: [
         {
-          title: 'Lokasi (android.permission.ACCESS_FINE_LOCATION)',
-          body: 'Tujuan: Dibutuhkan untuk fitur absensi guna mencatat lokasi akurat saat Anda melakukan absensi masuk dan pulang kerja.',
+          title: 'Lokasi (android.permission.ACCESS_FINE_LOCATION dan ACCESS_COARSE_LOCATION)',
+          body: 'Tujuan: Dibutuhkan untuk fitur absensi dan kunjungan kerja guna mencatat lokasi akurat saat Anda melakukan absensi masuk dan pulang kerja atau check-in dan check-out kunjungan, serta memastikan Anda berada di dalam area lokasi kerja. Lokasi perkiraan tidak cukup untuk memastikan Anda berada di gedung tempat Anda bekerja.',
         },
         {
           title: 'Kamera (android.permission.CAMERA)',
-          body: 'Tujuan: Dibutuhkan untuk (1) mengambil foto selfie sebagai bukti verifikasi saat absensi dan (2) mengambil foto progres pekerjaan untuk diunggah.',
+          body: 'Tujuan: Dibutuhkan untuk (1) mengambil foto selfie sebagai bukti verifikasi saat absensi dan kunjungan, (2) mengambil foto diri, foto dokumen, dan foto progres pekerjaan untuk diunggah, dan (3) memindai kode QR pada fitur stok barang. Aplikasi tidak merekam video maupun suara.',
         },
         {
-          title: 'Penyimpanan/Galeri (android.permission.READ_EXTERNAL_STORAGE)',
-          body: 'Tujuan: Dibutuhkan untuk memungkinkan Anda memilih dan mengunggah dokumen-dokumen pendukung (KTP, KK, CV, dll.) dan foto progres kerja dari galeri ponsel Anda.',
+          title: 'Penyimpanan/Galeri (android.permission.READ_EXTERNAL_STORAGE dan WRITE_EXTERNAL_STORAGE)',
+          body: 'Tujuan: Dibutuhkan untuk memungkinkan Anda memilih dan mengunggah dokumen-dokumen pendukung (KTP, KK, CV, dll.) dan foto progres kerja dari galeri ponsel Anda. Izin ini hanya berlaku pada Android 12 ke bawah; pada versi Android yang lebih baru Anda memilih berkas melalui pemilih berkas sistem tanpa izin tersebut.',
+        },
+        {
+          title: 'Notifikasi (android.permission.POST_NOTIFICATIONS)',
+          body: 'Tujuan: Dibutuhkan untuk mengirim pemberitahuan tentang pekerjaan dan pengajuan Anda. Jika Anda menolak izin ini, semua pemberitahuan tetap dapat dibaca di dalam Aplikasi.',
+        },
+        {
+          title: 'iPhone dan iPad',
+          body: 'Aplikasi meminta izin yang setara untuk tujuan yang sama: Lokasi (hanya saat aplikasi digunakan), Kamera, Foto, dan Notifikasi.',
         },
       ],
-      note: 'Aplikasi hanya mengakses lokasi saat Aplikasi sedang digunakan. Aplikasi tidak meminta izin lokasi latar belakang (ACCESS_BACKGROUND_LOCATION) dan tidak melacak posisi Anda ketika Aplikasi ditutup.',
+      note: 'Aplikasi hanya mengakses lokasi saat Aplikasi sedang digunakan. Aplikasi tidak meminta izin lokasi latar belakang (ACCESS_BACKGROUND_LOCATION) dan tidak melacak posisi Anda ketika Aplikasi ditutup. Aplikasi juga tidak meminta izin mikrofon maupun kontak.',
     },
 
     {
       id: 'perubahan',
       heading: '8. Perubahan pada Kebijakan Privasi Ini',
       body: [
-        'Kami dapat memperbarui Kebijakan Privasi ini dari waktu ke waktu. Versi yang diperbarui akan ditandai dengan “Tanggal Efektif” yang diperbarui dan akan berlaku segera setelah dapat diakses. Kami menganjurkan Anda untuk meninjau kebijakan privasi ini secara berkala agar tetap mendapat informasi tentang bagaimana kami melindungi informasi Anda.',
+        'Kami dapat memperbarui Kebijakan Privasi ini dari waktu ke waktu. Versi yang diperbarui akan ditandai dengan tanggal “Terakhir diperbarui” di bagian atas halaman ini dan akan berlaku segera setelah dapat diakses. Kami menganjurkan Anda untuk meninjau kebijakan privasi ini secara berkala agar tetap mendapat informasi tentang bagaimana kami melindungi informasi Anda.',
       ],
     },
 
